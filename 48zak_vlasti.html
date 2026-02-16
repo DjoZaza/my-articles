@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>48 законов власти · полный курс</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #0a0c0f;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(145deg, #1e1e1e 0%, #2c1a1a 100%);
+            color: #f0e6d2;
+            padding: 2.5rem 0;
+            text-align: center;
+            border-bottom: 3px solid #8b2c2c;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 0 #4a0f0f;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        nav {
+            background-color: #121212;
+            border-bottom: 2px solid #5a1e1e;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            display: block;
+            color: #d4c9b7;
+            text-decoration: none;
+            padding: 1rem 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #2a1e1e;
+            color: #f5e5c9;
+            border-bottom-color: #b33a3a;
+        }
+
+        .page {
+            display: none;
+            padding: 3rem 0;
+            animation: fade 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #d4a373;
+            font-size: 2.2rem;
+            margin-bottom: 1.8rem;
+            border-left: 6px solid #9e2b2b;
+            padding-left: 20px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: #c47e3a;
+            margin: 2rem 0 1rem;
+            font-size: 1.8rem;
+        }
+
+        h4 {
+            color: #b66b2b;
+            font-size: 1.4rem;
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: rgba(20, 20, 25, 0.85);
+            backdrop-filter: blur(3px);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #3e2a2a;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+        }
+
+        .quote {
+            font-size: 1.3rem;
+            color: #eaceb0;
+            background: #201515;
+            padding: 2rem;
+            border-radius: 24px 8px 24px 8px;
+            margin: 2rem 0;
+            border-left: 8px solid #b32b2b;
+            font-style: italic;
+            box-shadow: inset 0 0 15px #1f0f0f;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #7a2e2e;
+            color: #ffeecd;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .law-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .law-item {
+            background: #191313;
+            border-radius: 20px;
+            padding: 1.8rem;
+            border: 1px solid #543434;
+            transition: 0.2s;
+        }
+
+        .law-item:hover {
+            transform: translateY(-5px);
+            border-color: #a44545;
+            box-shadow: 0 8px 20px #2f0f0f;
+        }
+
+        .law-item h4 {
+            margin-top: 0;
+            color: #d48b5c;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #732c2c;
+            color: #f0dbc0;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            box-shadow: 0 4px 10px #1a0909;
+        }
+
+        .btn:hover {
+            background: #994040;
+            color: #fff2d8;
+            transform: scale(1.02);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            border-top: 1px solid #332525;
+            padding-top: 2rem;
+        }
+
+        .category-block {
+            padding-top: 2rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px dashed #5d3a3a;
+        }
+        .category-block:last-child {
+            border-bottom: none;
+        }
+        .category-block h3 {
+            color: #e0a878;
+            background: #251c1c;
+            display: inline-block;
+            padding: 0.3rem 2rem;
+            border-radius: 40px;
+            border-left: 4px solid #b15555;
+        }
+
+        footer {
+            background: #0f0b0b;
+            color: #a3907e;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+            border-top: 2px solid #642727;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            nav ul {
+                flex-direction: column;
+            }
+            nav ul li a {
+                text-align: center;
+                padding: 0.8rem;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>⚜️ 48 законов власти ⚜️</h1>
+            <p>Анатомия влияния, стратегии и защита от манипуляций</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="container">
+            <li><a onclick="showPage('home')" class="nav-link active">Главная</a></li>
+            <li><a onclick="showPage('types')" class="nav-link">Виды власти</a></li>
+            <li><a onclick="showPage('all-laws')" class="nav-link">Все законы</a></li>
+            <li><a onclick="showPage('characters')" class="nav-link">Персонажи</a></li>
+            <li><a onclick="showPage('categories')" class="nav-link">Категории</a></li>
+            <li><a onclick="showPage('qa')" class="nav-link">Защита</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Главная -->
+        <div id="home" class="page active">
+            <div class="card">
+                <h2>⚔️ Добро пожаловать в исследование власти</h2>
+                <p>Книга Роберта Грина «48 законов власти» — это не учебник морали, а анатомия влияния. Через сотни исторических примеров автор вскрывает механизмы, с помощью которых люди получали, удерживали и теряли власть.</p>
+                <p>На этом сайте мы не призываем следовать законам. Мы предлагаем <strong>знать их</strong>, чтобы распознавать манипуляции и защищать себя.</p>
+                <div class="quote">
+                    «Знание законов власти не делает вас манипулятором, но делает неуязвимым для манипуляций».
+                </div>
+
+                <!-- кликабельные теги -->
+                <div style="margin: 2rem 0;">
+                    <span class="badge" style="cursor: pointer;" onclick="window.location='#cat-realism'; showPage('categories'); setTimeout(() => document.getElementById('cat-realism').scrollIntoView({behavior:'smooth'}), 200);">реализм</span>
+                    <span class="badge" style="cursor: pointer;" onclick="window.location='#cat-strategy'; showPage('categories'); setTimeout(() => document.getElementById('cat-strategy').scrollIntoView({behavior:'smooth'}), 200);">стратегия</span>
+                    <span class="badge" style="cursor: pointer;" onclick="window.location='#cat-psychology'; showPage('categories'); setTimeout(() => document.getElementById('cat-psychology').scrollIntoView({behavior:'smooth'}), 200);">психология</span>
+                    <span class="badge" style="cursor: pointer;" onclick="window.location='#cat-history'; showPage('categories'); setTimeout(() => document.getElementById('cat-history').scrollIntoView({behavior:'smooth'}), 200);">история</span>
+                    <span class="badge" style="cursor: pointer;" onclick="window.location='#cat-manipulation'; showPage('categories'); setTimeout(() => document.getElementById('cat-manipulation').scrollIntoView({behavior:'smooth'}), 200);">манипуляции</span>
+                </div>
+
+                <p>В меню — основные разделы. Начните с категорий или полного списка законов.</p>
+            </div>
+            <div class="nav-buttons">
+                <div></div>
+                <button onclick="showPage('types')" class="btn">Виды власти →</button>
+            </div>
+        </div>
+
+        <!-- Виды власти -->
+        <div id="types" class="page">
+            <h2>Виды власти по Роберту Грину</h2>
+            <div class="card">
+                <p>Власть проявляется в разных формах. Грин выделяет несколько ключевых типов, которые работают через восприятие, эмоции и время.</p>
+                <div class="law-grid">
+                    <div class="law-item">
+                        <h4>🗡️ Скрытая власть</h4>
+                        <p>Действие из тени, без прямого давления. Меньше слов — больше загадки. <em>Закон 4: «Всегда говори меньше, чем кажется необходимым».</em></p>
+                    </div>
+                    <div class="law-item">
+                        <h4>👑 Символическая власть</h4>
+                        <p>Власть через образ, репутацию, статус. Важно не что вы делаете, а как вас видят. <em>Закон 6: «Завоёвывай внимание любой ценой».</em></p>
+                    </div>
+                    <div class="law-item">
+                        <h4>❤️ Эмоциональная власть</h4>
+                        <p>Управление чувствами — страхами, желаниями, зависимостями. <em>Закон 33: «Знай слабые струнки каждого человека».</em></p>
+                    </div>
+                    <div class="law-item">
+                        <h4>♟️ Стратегическая власть</h4>
+                        <p>Долгосрочное планирование, контроль над вариантами. <em>Закон 31: «Контролируй все варианты: пусть другие играют картами, которые сдаёшь ты».</em></p>
+                    </div>
+                    <div class="law-item">
+                        <h4>😇 Ложная моральная власть</h4>
+                        <p>Имитация добродетели, чтобы обезоружить. <em>Закон 12: «Проявляй иногда честность и щедрость, чтобы обезоружить свою жертву».</em></p>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="showPage('home')" class="btn">← На главную</button>
+                <button onclick="showPage('all-laws')" class="btn">Все законы →</button>
+            </div>
+        </div>
+
+        <!-- Все законы (полный список с расширенными описаниями) -->
+        <div id="all-laws" class="page">
+            <h2>48 законов власти (с пояснениями)</h2>
+            <div class="card">
+                <ol style="list-style-type: none; counter-reset: law-counter; padding-left: 0;">
+                    <!-- Закон 1 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 1: Никогда не затмевай господина.</strong>
+                        <p>Всегда делай так, чтобы вышестоящие чувствовали своё превосходство. Не демонстрируй свои таланты слишком явно — это вызывает зависть и страх. Даже самый блестящий успех может быть воспринят как угроза. Пусть начальник купается в лучах славы, а ты оставайся в тени, но при деле. Если ты превзойдёшь господина, он постарается тебя уничтожить.</p>
+                    </li>
+                    <!-- Закон 2 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 2: Не доверяй друзьям безоглядно, используй врагов.</strong>
+                        <p>Друзья могут предать из зависти, они считают себя равными тебе. Бывший враг, ставший союзником, будет более предан, так как ему есть что доказывать. Нанимай тех, кто был твоим противником, — они будут работать усерднее, чтобы заслужить доверие. Не позволяй друзьям расслабляться — пусть они тоже доказывают свою лояльность.</p>
+                    </li>
+                    <!-- Закон 3 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 3: Скрывай свои намерения.</strong>
+                        <p>Держи людей в неведении относительно своих планов. Если они не знают, чего ты хочешь, им сложнее подготовить оборону. Используй туман, ложные манёвры и непредсказуемость. Пусть окружающие гадают, что у тебя на уме. Тайна создаёт ореол могущества и заставляет других нервничать.</p>
+                    </li>
+                    <!-- Закон 4 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 4: Всегда говори меньше, чем кажется необходимым.</strong>
+                        <p>Чем больше ты говоришь, тем больше рискуешь сказать что-то лишнее. Власть имущие очень редко раскрывают карты — они предпочитают слушать. Молчание создаёт ореол таинственности и силы, заставляет других нервничать и раскрываться. Многословие — признак слабости и неуверенности. Короткие, взвешенные фразы производят гораздо большее впечатление.</p>
+                    </li>
+                    <!-- Закон 5 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 5: Береги репутацию любой ценой.</strong>
+                        <p>Репутация — краеугольный камень власти. Один раз запятнав имя, ты теряешь доверие навсегда. Защищай своё доброе имя, опережай слухи и никогда не давай повода для сплетен. Репутация позволяет влиять на людей без лишних усилий — тебе верят на слово. Порванную репутацию почти невозможно восстановить.</p>
+                    </li>
+                    <!-- Закон 6 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 6: Завоёвывай внимание любой ценой.</strong>
+                        <p>В мире переизбытка информации тот, кто невидим — не существует. Эпатируй, удивляй, будь ярче других. Лучше быть осуждаемым, чем игнорируемым. Приковывай к себе взгляды, заставляй говорить о себе. Если ты не в центре внимания, ты теряешь влияние.</p>
+                    </li>
+                    <!-- Закон 7 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 7: Заставь других работать на себя и пожинай плоды.</strong>
+                        <p>Используй чужой труд, время и умения. Будь тем, кто дирижирует оркестром, не играя на инструментах. Так ты сохранишь силы и останешься незаменимым. Пусть твои помощники делают всю работу, а ты получишь славу и признание. Умей делегировать и присваивать результаты.</p>
+                    </li>
+                    <!-- Закон 8 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 8: Заставляй людей приходить к тебе.</strong>
+                        <p>Если ты вынужден бегать за людьми, ты теряешь контроль. Создай условия, при которых другие будут искать встречи с тобой. Заставь их ждать, торговаться, умолять. Тот, кто приходит сам, уже находится в позиции просящего. Ты диктуешь условия.</p>
+                    </li>
+                    <!-- Закон 9 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 9: Побеждай делами, а не спорами.</strong>
+                        <p>Словесные перепалки редко приводят к победе. Доказывай превосходство поступками и результатами. Демонстрация силы убеждает лучше любых аргументов. Не трать время на пустые дискуссии — пусть твои успехи говорят сами за себя.</p>
+                    </li>
+                    <!-- Закон 10 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 10: Опасайся неудачников и заражённых несчастьем.</strong>
+                        <p>Неудачники несут с собой негатив и могут утянуть тебя на дно. Избегай тех, кому постоянно не везёт, — их проблемы заразны. Общайся с успешными людьми, их энергия и удача передаются. Не дай чужому горю разрушить твои планы.</p>
+                    </li>
+                    <!-- Закон 11 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 11: Старайся, чтобы люди зависели от тебя.</strong>
+                        <p>Чем больше окружающие нуждаются в тебе (в информации, деньгах, защите), тем больше власти ты имеешь. Сделай так, чтобы без тебя они не могли функционировать. Зависимость даёт контроль. Но будь осторожен: слишком явная зависимость может вызвать ненависть.</p>
+                    </li>
+                    <!-- Закон 12 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 12: Проявляй избирательную честность и щедрость, чтобы обезоружить.</strong>
+                        <p>Один честный поступок или неожиданный подарок может заставить окружающих поверить в твою доброту и ослабить бдительность. Используй это, чтобы потом нанести удар. Люди легко попадаются на приманку великодушия, забывая о возможной угрозе.</p>
+                    </li>
+                    <!-- Закон 13 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 13: Взывай к личным интересам, а не к милосердию.</strong>
+                        <p>Люди действуют ради собственной выгоды, а не из альтруизма. Если хочешь чего-то добиться, покажи, как это выгодно им. Апеллируй к корысти — это сильнейший мотиватор. Не жди, что кто-то поможет тебе просто так.</p>
+                    </li>
+                    <!-- Закон 14 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 14: Используй роль друга, но действуй как шпион.</strong>
+                        <p>Знать слабости и секреты других — значит иметь над ними власть. Собирай информацию, притворяясь другом, но никогда не раскрывай свои истинные намерения. Умей слушать и выведывать. То, что люди говорят в доверительной беседе, может стать твоим оружием.</p>
+                    </li>
+                    <!-- Закон 15 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 15: Разбей врага полностью.</strong>
+                        <p>Оставляя врагу возможность оправиться, ты рискуешь получить удар в спину. Уничтожай противника целиком, чтобы он никогда не смог отомстить. Разрушь его репутацию, союзы, ресурсы. Полумеры опасны — только полная победа гарантирует безопасность.</p>
+                    </li>
+                    <!-- Закон 16 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 16: Используй отсутствие, чтобы укрепить уважение.</strong>
+                        <p>Слишком частое присутствие обесценивает тебя. Исчезай иногда, чтобы о тебе скучали и ценили больше. Редкость повышает ценность. Люди начинают осознавать твою важность, когда тебя нет рядом.</p>
+                    </li>
+                    <!-- Закон 17 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 17: Держи других в напряжении: создавай атмосферу непредсказуемости.</strong>
+                        <p>Если твои поступки предсказуемы, тобой легко манипулировать. Веди себя непоследовательно, удивляй — это лишает врагов уверенности и заставляет их ошибаться. Непостоянство сбивает с толку, заставляет других бояться и терять контроль.</p>
+                    </li>
+                    <!-- Закон 18 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 18: Не строй крепость для защиты — изоляция опасна.</strong>
+                        <p>Замыкаясь в себе, ты теряешь информацию и союзников. Лучше быть в центре событий, но сохранять внутреннюю независимость. Крепости делают тебя мишенью. Будь среди людей, но оставайся неуязвимым.</p>
+                    </li>
+                    <!-- Закон 19 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 19: Знай, с кем имеешь дело: не оскорбляй того, кто может стать опасен.</strong>
+                        <p>Прежде чем атаковать, изучи противника. Иногда люди, кажущиеся слабыми, обладают скрытыми связями и могут отомстить самым неожиданным образом. Не трогай тех, у кого сильные союзники. Иногда лучше промолчать.</p>
+                    </li>
+                    <!-- Закон 20 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 20: Не связывай себя обязательствами с кем попало.</strong>
+                        <p>Любые союзы и договорённости ограничивают твою свободу. Вступай в них только тогда, когда это абсолютно необходимо, и всегда оставляй пути отхода. Не позволяй никому привязать тебя к себе. Свобода действий — важнейший актив.</p>
+                    </li>
+                    <!-- Закон 21 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 21: Прикинься простаком, чтобы надуть простака.</strong>
+                        <p>Слабость может быть приманкой. Изображай глупость или наивность — и противник сам попадёт в ловушку, недооценив тебя. Кажись глупее, чем есть, и враги расслабятся, а ты в нужный момент нанесёшь удар.</p>
+                    </li>
+                    <!-- Закон 22 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 22: Используй тактику капитуляции: преврати слабость в силу.</strong>
+                        <p>Если силы неравны, отступи, сдайся, но сохрани внутренний стержень. Капитуляция может выиграть время и позволить ударить позже, когда враг расслабится. Иногда уступить — значит сохранить силы для решающего удара.</p>
+                    </li>
+                    <!-- Закон 23 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 23: Концентрируй силы.</strong>
+                        <p>Не распыляйся. Лучше обладать полным контролем в одной точке, чем пытаться объять необъятное. Удар сконцентрированной силы сокрушает любую оборону. Найди свою сильную сторону и развивай её, не отвлекаясь на второстепенное.</p>
+                    </li>
+                    <!-- Закон 24 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 24: Будь идеальным придворным.</strong>
+                        <p>При дворе (в любой иерархии) выживает тот, кто умеет льстить, не перегибая, и скрывать своё превосходство. Изучи правила игры и следуй им. Умей быть нужным, исчезать и появляться в нужный момент. Льсти, но незаметно.</p>
+                    </li>
+                    <!-- Закон 25 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 25: Постоянно твори себя заново.</strong>
+                        <p>Не дай себя заклеймить. Меняй образ, стратегии, имидж. Так ты всегда будешь на шаг впереди тех, кто пытается тебя раскусить. Становись неуловимым, не позволяй себя классифицировать.</p>
+                    </li>
+                    <!-- Закон 26 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 26: Держи руки чистыми.</strong>
+                        <p>Грязную работу должны делать другие. Ты же оставайся безупречным в глазах общества. Найми исполнителей, которые возьмут на себя вину в случае провала. Сделай из кого-то козла отпущения — общество любит искать виноватого.</p>
+                    </li>
+                    <!-- Закон 27 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 27: Играй на людской потребности верить во что-то.</strong>
+                        <p>Люди жаждут идеалов и веры. Предложи им цель, мессию, смысл — и они пойдут за тобой. Создай культ вокруг своей персоны. Даже если обещания иллюзорны, они дают надежду.</p>
+                    </li>
+                    <!-- Закон 28 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 28: Входи в действие решительно.</strong>
+                        <p>Колебания убивают власть. Если ты решил действовать — действуй быстро и без оглядки. Сомнения дают врагу время подготовиться. Решительность вселяет страх и уважение.</p>
+                    </li>
+                    <!-- Закон 29 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 29: Планируй всё до конца.</strong>
+                        <p>Импульсивность — враг власти. Просчитывай последствия каждого шага. Имей запасной план на случай неудачи. Тот, кто не знает, чем закончит, проигрывает. Успех — в деталях и дальновидности.</p>
+                    </li>
+                    <!-- Закон 30 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 30: Достигай результатов так, чтобы они казались лёгкими.</strong>
+                        <p>Скрывай усилия и труд. Если твои победы выглядят лёгкими, окружающие будут считать тебя гением или баловнем судьбы — и завидовать, а не копаться в твоих методах. Никто не должен видеть, чего тебе это стоило.</p>
+                    </li>
+                    <!-- Закон 31 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 31: Контролируй все варианты: пусть другие играют картами, которые сдаёшь ты.</strong>
+                        <p>Предоставь противнику иллюзию выбора. На самом деле все варианты должны вести к твоей победе. Манипулируй ситуацией так, чтобы любой выбор был тебе выгоден. Кто контролирует информацию, тот контролирует восприятие.</p>
+                    </li>
+                    <!-- Закон 32 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 32: Играй на людских фантазиях.</strong>
+                        <p>Истина часто скучна или болезненна. Предложи людям красивую ложь, мечту — и они последуют за тобой, даже если обещания невыполнимы. Люди помнят не то, что ты сделал, а то, что почувствовали. Создавай сенсации.</p>
+                    </li>
+                    <!-- Закон 33 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 33: Знай слабые струнки каждого человека.</strong>
+                        <p>У каждого есть ахиллесова пята: жадность, тщеславие, похоть, неуверенность, страх. Найди её — и получишь рычаг управления человеком. Наблюдай, выявляй уязвимости и используй их.</p>
+                    </li>
+                    <!-- Закон 34 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 34: Будь королевски великодушен: присваивай себе величие других.</strong>
+                        <p>Когда кто-то из твоего окружения добивается успеха, представь это как результат твоего руководства. Принимай похвалу на себя, но делай это с королевским достоинством. Веди себя как король — и станешь им. Поведение формирует восприятие.</p>
+                    </li>
+                    <!-- Закон 35 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 35: Овладей искусством выбора времени.</strong>
+                        <p>Никогда не показывай спешку. Умей ждать, когда созреют условия. Ударь в нужный момент — и победа обеспечена. Торопливость ведёт к поражению. Лучший момент для атаки — когда враг чувствует себя в безопасности.</p>
+                    </li>
+                    <!-- Закон 36 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 36: Презирай то, чего не можешь получить: пренебрежение — ответная мера.</strong>
+                        <p>Если чего-то не можешь добиться, делай вид, что тебе это безразлично. Пренебрежение ранит сильнее, чем борьба, и часто заставляет противника ошибиться. Не показывай зависть — притворись, что это тебе и не нужно.</p>
+                    </li>
+                    <!-- Закон 37 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 37: Создавай захватывающие спектакли.</strong>
+                        <p>Визуальные образы, театральность, пышные церемонии приковывают внимание и создают иллюзию величия. Оформляй свои действия как шоу, чтобы оставаться в памяти людей. Люди любят зрелища.</p>
+                    </li>
+                    <!-- Закон 38 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 38: Думай как хочешь, но говори как другие.</strong>
+                        <p>Если твои мысли слишком радикальны или непопулярны, не высказывай их публично. Говори то, что хотят слышать, чтобы не вызывать подозрений. Будь загадкой, но не лжецом — просто не всё рассказывай.</p>
+                    </li>
+                    <!-- Закон 39 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 39: Будь как вода: взбаламуть воду, чтобы ловить рыбу.</strong>
+                        <p>Вноси хаос в ряды противника. Ссорь их между собой, создавай неразбериху — и тогда легче достичь своих целей, пока они разбираются. Используй суматоху, чтобы остаться незамеченным.</p>
+                    </li>
+                    <!-- Закон 40 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 40: Презирай бесплатный сыр.</strong>
+                        <p>Бесплатные подарки и услуги обычно имеют скрытую цену. Ничего не бери даром — это может оказаться ловушкой. Плати сам, чтобы сохранить независимость. Бесплатный сыр только в мышеловке.</p>
+                    </li>
+                    <!-- Закон 41 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 41: Не вставай на место великих.</strong>
+                        <p>Не пытайся сразу занять место ушедшего лидера — это вызовет зависть и сопротивление. Дай людям время привыкнуть, постепенно проявляй свои качества. Не становись кумиром — тебя разрушат.</p>
+                    </li>
+                    <!-- Закон 42 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 42: Поражай пастыря — стадо рассеется.</strong>
+                        <p>Если нужно нейтрализовать группу, бей по её лидеру. Без вождя последователи теряют ориентацию и становятся лёгкой добычей. Уничтожь главу — и организация развалится.</p>
+                    </li>
+                    <!-- Закон 43 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 43: Работай на сердца и умы других.</strong>
+                        <p>Заставь людей любить тебя или хотя бы симпатизировать. Эмоциональная связь сильнее любого принуждения. Если тебя любят, тебе будут служить добровольно. Работай с массами, не против них.</p>
+                    </li>
+                    <!-- Закон 44 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 44: Разоружай и беси с помощью зеркального отражения.</strong>
+                        <p>Копируй поведение противника, его жесты, манеру речи — это сбивает его с толку и лишает уверенности. Он видит себя в тебе и не знает, как реагировать. Отражение обезоруживает.</p>
+                    </li>
+                    <!-- Закон 45 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 45: Проповедуй необходимость перемен, но не реформируй слишком много сразу.</strong>
+                        <p>Люди боятся резких изменений. Если нужно что-то менять, делай это постепенно, выдавая за сохранение традиций. Иначе поднимешь бунт. Реформы проводи мягко, без потрясений.</p>
+                    </li>
+                    <!-- Закон 46 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 46: Никогда не выгляди слишком совершенным.</strong>
+                        <p>Идеальность вызывает зависть и недоверие. Иногда демонстрируй мелкие недостатки, чтобы казаться «своим» и не провоцировать нападки. Люди прощают слабости, но не превосходство.</p>
+                    </li>
+                    <!-- Закон 47 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 47: Не заходи дальше цели, которой достиг; побеждая, знай, когда остановиться.</strong>
+                        <p>Амбиции без тормозов ведут к краху. Остановись на пике, иначе начнётся падение. Вовремя уйти — значит сохранить величие. Избегай успеха, который пробуждает зависть.</p>
+                    </li>
+                    <!-- Закон 48 -->
+                    <li style="counter-increment: law-counter; margin-bottom: 2rem; border-left: 3px solid #8b3c3c; padding-left: 1rem;">
+                        <strong style="font-size: 1.3rem; color: #d48b5c;">Закон 48: Не имей фиксированной формы.</strong>
+                        <p>Будь текучим и неуловимым, как вода. Не дай себя классифицировать и предсказать. Тот, у кого нет формы, не имеет уязвимостей. Будь безличным — не становись целью.</p>
+                    </li>
+                </ol>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="showPage('types')" class="btn">← Виды власти</button>
+                <button onclick="showPage('characters')" class="btn">Персонажи →</button>
+            </div>
+        </div>
+
+        <!-- Персонажи (исторические примеры) -->
+        <div id="characters" class="page">
+            <h2>Исторические персонажи в книге</h2>
+            <div class="card">
+                <div class="law-item">
+                    <h4>👑 Людовик XIV (Король-Солнце)</h4>
+                    <p>Приручил знать, заставив её жить при дворе в Версале, — так он контролировал их, ослепляя роскошью и отвлекая от заговоров (Закон 5: репутация, Закон 6: внимание).</p>
+                </div>
+                <div class="law-item">
+                    <h4>📜 Никколо Макиавелли</h4>
+                    <p>Автор «Государя» — вдохновитель Грина. Макиавелли советовал правителю быть одновременно львом и лисом, чтобы запугивать и обманывать (Закон 21: прикинься простаком).</p>
+                </div>
+                <div class="law-item">
+                    <h4>⚡ Наполеон Бонапарт</h4>
+                    <p>Использовал быстроту и неожиданность, всегда имел запасной план. Но пал, когда перестал контролировать свои амбиции (Закон 29: планируй до конца, Закон 47: не заходи дальше цели).</p>
+                </div>
+                <div class="law-item">
+                    <h4>🕵️ Казанова</h4>
+                    <p>Мастер обольщения, он изучал психологию жертвы, подстраивался под её желания и заставлял её саму делать шаги (Закон 33: знай слабые струнки).</p>
+                </div>
+                <div class="law-item">
+                    <h4>🏛️ Октавиан Август</h4>
+                    <p>Пришёл к власти через хитрость и терпение, сохраняя видимость законности. Он умел ждать и не вступал в открытую борьбу раньше времени (Закон 22: тактика капитуляции).</p>
+                </div>
+                <div class="law-item">
+                    <h4>🔥 Екатерина Медичи</h4>
+                    <p>Искусно плела интриги, используя религиозные распри для укрепления собственной власти. Её девиз: разделяй и властвуй (Закон 15: разбей врага полностью).</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="showPage('all-laws')" class="btn">← Все законы</button>
+                <button onclick="showPage('categories')" class="btn">Категории →</button>
+            </div>
+        </div>
+
+        <!-- Категории законов -->
+        <div id="categories" class="page">
+            <h2>Категории законов</h2>
+            <div class="card">
+                <p>Кликните на тег на главной, чтобы перейти к нужной категории. Здесь законы сгруппированы по темам.</p>
+
+                <div id="cat-realism" class="category-block">
+                    <h3>🔹 Реализм</h3>
+                    <p>Законы, требующие трезвого взгляда на мир и отказа от иллюзий.</p>
+                    <ul>
+                        <li><strong>Закон 1</strong> — Никогда не затмевай господина.</li>
+                        <li><strong>Закон 5</strong> — Береги репутацию любой ценой.</li>
+                        <li><strong>Закон 29</strong> — Планируй всё до конца.</li>
+                        <li><strong>Закон 30</strong> — Достигай результатов так, чтобы они казались лёгкими.</li>
+                    </ul>
+                </div>
+
+                <div id="cat-strategy" class="category-block">
+                    <h3>♟️ Стратегия</h3>
+                    <p>Долгосрочное планирование, хитрость и манёвры.</p>
+                    <ul>
+                        <li><strong>Закон 21</strong> — Прикинься простаком, чтобы надуть простака.</li>
+                        <li><strong>Закон 31</strong> — Контролируй все варианты.</li>
+                        <li><strong>Закон 35</strong> — Овладей искусством выбора времени.</li>
+                        <li><strong>Закон 22</strong> — Используй тактику капитуляции.</li>
+                    </ul>
+                </div>
+
+                <div id="cat-psychology" class="category-block">
+                    <h3>🧠 Психология</h3>
+                    <p>Управление эмоциями и слабостями людей.</p>
+                    <ul>
+                        <li><strong>Закон 33</strong> — Знай слабые струнки каждого.</li>
+                        <li><strong>Закон 12</strong> — Проявляй избирательную честность и щедрость.</li>
+                        <li><strong>Закон 14</strong> — Используй роль друга, но действуй как шпион.</li>
+                        <li><strong>Закон 27</strong> — Играй на людской потребности верить во что-то.</li>
+                    </ul>
+                </div>
+
+                <div id="cat-history" class="category-block">
+                    <h3>📜 История</h3>
+                    <p>Законы, подтверждённые историческими примерами.</p>
+                    <ul>
+                        <li><strong>Закон 2</strong> — Не доверяй друзьям безоглядно, используй врагов.</li>
+                        <li><strong>Закон 3</strong> — Скрывай свои намерения.</li>
+                        <li><strong>Закон 7</strong> — Заставь других работать на себя.</li>
+                        <li><strong>Закон 9</strong> — Побеждай делами, а не спорами.</li>
+                    </ul>
+                </div>
+
+                <div id="cat-manipulation" class="category-block">
+                    <h3>🎭 Манипуляции</h3>
+                    <p>Скрытое управление и тактики влияния.</p>
+                    <ul>
+                        <li><strong>Закон 4</strong> — Всегда говори меньше, чем кажется необходимым.</li>
+                        <li><strong>Закон 11</strong> — Старайся, чтобы люди зависели от тебя.</li>
+                        <li><strong>Закон 20</strong> — Не связывай себя обязательствами с кем попало.</li>
+                        <li><strong>Закон 23</strong> — Концентрируй силы.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="showPage('characters')" class="btn">← Персонажи</button>
+                <button onclick="showPage('qa')" class="btn">Защита →</button>
+            </div>
+        </div>
+
+        <!-- Защита от манипуляций (расширенный раздел) -->
+        <div id="qa" class="page">
+            <h2>Как защитить себя от манипуляций</h2>
+            <div class="card">
+                <h3>🔍 Распознавание манипулятивных тактик</h3>
+                <p>Манипуляция часто маскируется под дружбу, помощь или случайность. Вот ключевые признаки, что вами пытаются управлять:</p>
+                <ul>
+                    <li><strong>Намёки и недоговорённости (Закон 4).</strong> Собеседник говорит не прямо, а намёками, создаёт ощущение тайны, чтобы вы сами додумывали. Цель: вызвать тревогу, заставить зависеть от его интерпретации.</li>
+                    <li><strong>Внезапная щедрость или похвала (Закон 12).</strong> Человек, который раньше был холоден, вдруг стал добрым, дарит подарки, хвалит без повода. Цель: обезоружить, снизить бдительность, подготовить к просьбе.</li>
+                    <li><strong>Создание зависимости (Закон 11).</strong> Делает так, чтобы вы зависели от его информации, ресурсов, решения. Говорит: «Только я могу тебе помочь». Цель: получить контроль, а потом шантажировать.</li>
+                    <li><strong>Непредсказуемость (Закон 17).</strong> То добрый, то агрессивный, резко меняет настроение без причины. Цель: выбить из колеи, заставить бояться, терять уверенность.</li>
+                    <li><strong>Игра в «друга» (Закон 14).</strong> Слишком интересуется вашей жизнью, проблемами, слушает, сочувствует, делится «секретами». Цель: собрать информацию, найти слабые места.</li>
+                    <li><strong>Проявление глупости (Закон 21).</strong> Кажется наивным, неопытным, доверчивым, но при этом задаёт точные вопросы, ведёт к нужному решению. Цель: заставить вас расслабиться и раскрыться.</li>
+                    <li><strong>Создание срочности (против Закона 35).</strong> Говорит: «Нужно решать прямо сейчас!», «Шанс уйдёт!». Цель: заставить действовать импульсивно, без анализа.</li>
+                </ul>
+
+                <h3>🛡️ Стратегии активной защиты</h3>
+                <ul>
+                    <li><strong>Сохраняй автономию (против Закона 11).</strong> Не позволяй никому стать единственным источником ресурсов. Ищи альтернативы: в информации, деньгах, поддержке. Правило: если ты зависишь от одного человека — ты уязвим.</li>
+                    <li><strong>Фиксируй договорённости (против Закона 1 и 26).</strong> Устные обещания легко нарушить. Письменно фиксируй: «Ты сказал, что...», «Мы договорились о...». Это защитит от «козла отпущения» и перекладывания вины.</li>
+                    <li><strong>Не играй в игры, если не хочешь (против Закона 3, 17, 21).</strong> Если чувствуешь, что втягивают в психологическую игру — выйди. Скажи: «Я не участвую в этом», «Я предпочитаю прямые разговоры». Прозрачность часто обескураживает манипулятора.</li>
+                    <li><strong>Анализируй выгоду (против всех законов).</strong> Задавай вопрос: «Кому это выгодно?» Если кто-то настаивает на чём-то — подумай: что он получит? что потеряю я? Это простой, но мощный фильтр.</li>
+                    <li><strong>Не поддавайся на срочность (против Закона 9, 28).</strong> Настоящая выгода не исчезает за час. Говори: «Я подумаю», «Мне нужно время». Даже если шанс уйдёт — лучше потерять сделку, чем стать жертвой.</li>
+                    <li><strong>Не реагируй на эмоции (против Закона 12, 17).</strong> Если тебя хвалят или унижают — проверь мотив. Не позволяй эмоциям принимать решения. Правило: сначала анализ, потом реакция.</li>
+                    <li><strong>Будь загадкой, но не лжецом (против Закона 3, 37).</strong> Не рассказывай всё о себе. Но и не лги. Просто молчи, если не хочешь делиться. Молчание — не обман, а граница.</li>
+                </ul>
+
+                <div class="quote" style="margin-top: 2rem;">
+                    🛡️ Главный принцип защиты: не становись предсказуемой жертвой. Манипулятор ищет слабость. Твоя сила — в осознанности, автономии и спокойствии.
+                </div>
+
+                <h3>📖 Примеры из жизни</h3>
+                <div class="quote">
+                    <p>— Начальник внезапно при всех похвалил вас и подарил сертификат. На следующий день он просит вас взять на себя его ошибку, потому что «вы же хороший друг и надёжный человек». Это чистое применение Закона 12: сначала обезоружить, потом использовать.</p>
+                    <p><strong>Защита:</strong> «Спасибо за подарок, но я не могу взять на себя то, чего не делал. Давайте разберём ситуацию вместе, я помогу найти решение, но не стану прикрывать ошибку».</p>
+                </div>
+                <div class="quote">
+                    <p>— Коллега постоянно просит совета в мелочах, а потом просит «посидеть вечером, помочь с отчётом». Постепенно вы тратите на него часы. Он стал незаменимым помощником? Нет, это вы стали для него бесплатным ресурсом (Закон 11).</p>
+                    <p><strong>Защита:</strong> Установите чёткие границы: «Я могу помочь, но у меня есть свои задачи. Давай я объясню, как сделать самому, или выделю 15 минут».</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="showPage('categories')" class="btn">← Категории</button>
+                <button onclick="showPage('home')" class="btn">На главную</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 · Курс по книге «48 законов власти» Роберта Грина</p>
+            <p style="opacity: 0.6;">Знание — лучшая защита. Изучайте, чтобы не стать жертвой.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-link[onclick*="${pageId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // обработка якорей при переходе на страницу категорий
+        window.addEventListener('load', () => {
+            if (window.location.hash && document.querySelector('.page.active')?.id !== 'categories') {
+                showPage('categories');
+                setTimeout(() => {
+                    const id = window.location.hash.substring(1);
+                    const el = document.getElementById(id);
+                    if (el) el.scrollIntoView({behavior: 'smooth'});
+                }, 200);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash) {
+                showPage('categories');
+                setTimeout(() => {
+                    const id = window.location.hash.substring(1);
+                    const el = document.getElementById(id);
+                    if (el) el.scrollIntoView({behavior: 'smooth'});
+                }, 200);
+            } else {
+                showPage('home');
+            }
+        });
+    </script>
+</body>
+</html>

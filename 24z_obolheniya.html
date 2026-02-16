@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 закона обольщения · искусство влияния</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #0a0c0f;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(145deg, #1e1a1a 0%, #2c1a2a 100%);
+            color: #f0e6d2;
+            padding: 2.5rem 0;
+            text-align: center;
+            border-bottom: 3px solid #b34b7a;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 0 #4a0f2a;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        nav {
+            background-color: #121212;
+            border-bottom: 2px solid #a13e64;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            display: block;
+            color: #d4c9b7;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #2a1e2a;
+            color: #f5e5c9;
+            border-bottom-color: #d46a9a;
+        }
+
+        .page {
+            display: none;
+            padding: 3rem 0;
+            animation: fade 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #e6a1c0;
+            font-size: 2.2rem;
+            margin-bottom: 1.8rem;
+            border-left: 6px solid #b34b7a;
+            padding-left: 20px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: #d48bb0;
+            margin: 2rem 0 1rem;
+            font-size: 1.8rem;
+        }
+
+        h4 {
+            color: #c46b97;
+            font-size: 1.4rem;
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: rgba(20, 20, 25, 0.85);
+            backdrop-filter: blur(3px);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #4a2a3a;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+        }
+
+        .quote {
+            font-size: 1.3rem;
+            color: #eaceb0;
+            background: #2a1520;
+            padding: 2rem;
+            border-radius: 24px 8px 24px 8px;
+            margin: 2rem 0;
+            border-left: 8px solid #b34b7a;
+            font-style: italic;
+            box-shadow: inset 0 0 15px #1f0f1a;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #a13e64;
+            color: #ffeecd;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .badge:hover {
+            background: #c45a82;
+            transform: scale(1.05);
+        }
+
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .type-item {
+            background: #1f151f;
+            border-radius: 20px;
+            padding: 1.8rem;
+            border: 1px solid #6a3a4a;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .type-item:hover {
+            transform: translateY(-5px);
+            border-color: #d46a9a;
+            box-shadow: 0 8px 20px #3f1f2f;
+        }
+
+        .type-item h4 {
+            margin-top: 0;
+            color: #e6a1c0;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1f1a1f;
+            border: 2px solid #b34b7a;
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            color: #f0e0d0;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #b34b7a;
+            transition: 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #d46a9a;
+        }
+
+        .law-stage {
+            background: #1f1722;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 1px solid #6a3a5a;
+        }
+
+        .law-stage h3 {
+            margin-top: 0;
+            color: #e6a1c0;
+        }
+
+        .law-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .law-list li {
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 3px solid #a13e64;
+        }
+
+        .law-list li strong {
+            display: block;
+            font-size: 1.2rem;
+            color: #d48bb0;
+            margin-bottom: 0.3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #a13e64;
+            color: #f0dbc0;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            box-shadow: 0 4px 10px #1a0a1a;
+        }
+
+        .btn:hover {
+            background: #c45a82;
+            color: #fff2d8;
+            transform: scale(1.02);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            border-top: 1px solid #4a2a3a;
+            padding-top: 2rem;
+        }
+
+        footer {
+            background: #0f0b0f;
+            color: #a3908a;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+            border-top: 2px solid #7a3a5a;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            nav ul {
+                flex-direction: column;
+            }
+            nav ul li a {
+                text-align: center;
+                padding: 0.8rem;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .nav-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>💋 24 закона обольщения 💋</h1>
+            <p>Психология влияния, искусство соблазнения и защита от манипуляций</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="container">
+            <li><a onclick="showPage('home')" class="nav-link active">Главная</a></li>
+            <li><a onclick="showPage('types')" class="nav-link">Типы обольстителей</a></li>
+            <li><a onclick="showPage('laws')" class="nav-link">24 закона</a></li>
+            <li><a onclick="showPage('protection')" class="nav-link">Защита</a></li>
+            <li><a onclick="showPage('characters')" class="nav-link">Персонажи</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Главная -->
+        <div id="home" class="page active">
+            <div class="card">
+                <h2>💘 Добро пожаловать в мир обольщения</h2>
+                <p>Обольщение — это не просто флирт или романтическая игра. Это мощный инструмент влияния, который веками использовали политики, бизнесмены и исторические личности для завоевания доверия, переманивания врагов на свою сторону и достижения власти над людьми. Латинское слово <em>seductio</em> переводится не только как «обольстить», но и как «ввести в заблуждение», «сбить с пути».</p>
+                <p>Вопреки распространенному мнению, для успешного обольщения не нужно обладать идеальной внешностью или радикально менять свой характер. Обольщение — это <strong>психологическая игра</strong>, и успех в ней зависит от умения затрагивать внутренние струны человека, а не от внешних эффектов.</p>
+                <div class="quote">
+                    «Обольститель — это тот, кто сознательно и целенаправленно умеет вызывать в других людях состояние влюбленности. Влюбленность делает человека эмоционально уязвимым, чувствительным и более податливым к влиянию».
+                </div>
+                <p>Этот сайт поможет вам понять механизмы действия обаяния и шарма, распознать 9 типов обольстителей и их стратегии, увидеть, как работают 24 закона обольщения, и научиться защищаться от манипуляций.</p>
+                <div style="margin-top: 2rem;">
+                    <span class="badge" onclick="openModal('sirena')">сирена</span>
+                    <span class="badge" onclick="openModal('povesa')">повеса</span>
+                    <span class="badge" onclick="openModal('ideal')">идеальный возлюбленный</span>
+                    <span class="badge" onclick="openModal('dendi')">денди</span>
+                    <span class="badge" onclick="openModal('natural')">естественный</span>
+                    <span class="badge" onclick="openModal('koketka')">кокетка</span>
+                    <span class="badge" onclick="openModal('charovnik')">чаровник</span>
+                    <span class="badge" onclick="openModal('harizmatik')">харизматик</span>
+                    <span class="badge" onclick="openModal('zvezda')">звезда</span>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div></div>
+                <button onclick="showPage('types')" class="btn">Типы обольстителей →</button>
+            </div>
+        </div>
+
+        <!-- 9 типов обольстителей -->
+        <div id="types" class="page">
+            <h2>9 типов обольстителей</h2>
+            <div class="card">
+                <p>В книге выделяются девять основных типов, каждому из которых свойственны определенные черты. Понимание этих типов — первый шаг к тому, чтобы либо развить свои сильные стороны, либо распознать чужую игру.</p>
+                <div class="type-grid">
+                    <div class="type-item" onclick="openModal('sirena')"><h4>🧜‍♀️ Сирена</h4><p>Воплощение мужских фантазий о женщине, дарующей освобождение. Вкрадчивый голос, изящество, игра на расстоянии. Сочетание манкости и недоступности.</p></div>
+                    <div class="type-item" onclick="openModal('povesa')"><h4>🎭 Повеса</h4><p>Обаятельный негодяй, неисправимый ловелас. Использует репутацию распутника как приманку. Пылок, умеет каяться и вызывать снисхождение.</p></div>
+                    <div class="type-item" onclick="openModal('ideal')"><h4>💫 Идеальный возлюбленный</h4><p>Хамелеон, который становится тем, кого хочет видеть жертва. Изучает желания и воплощает их.</p></div>
+                    <div class="type-item" onclick="openModal('dendi')"><h4>🎩 Денди</h4><p>Аристократичный, утонченный, отстраненный. Создает дистанцию, интригует своей загадочностью и самодостаточностью.</p></div>
+                    <div class="type-item" onclick="openModal('natural')"><h4>🌿 Естественный</h4><p>«Свой парень», непосредственный и открытый. Искренность обезоруживает, вызывает доверие и желание защитить.</p></div>
+                    <div class="type-item" onclick="openModal('koketka')"><h4>🎯 Кокетка</h4><p>Мастер игры «ближе-дальше». Дает надежду и тут же отнимает, создавая эмоциональные качели.</p></div>
+                    <div class="type-item" onclick="openModal('charovnik')"><h4>🤝 Чаровник</h4><p>Внимательный слушатель, душа компании. Входит в дух жертвы, потакает её нарциссизму, заставляя чувствовать себя исключительной.</p></div>
+                    <div class="type-item" onclick="openModal('harizmatik')"><h4>🔥 Харизматик</h4><p>Лидер, провидец. Заражает своей верой и энергией, предлагает присоединиться к чему-то великому.</p></div>
+                    <div class="type-item" onclick="openModal('zvezda')"><h4>⭐ Звезда</h4><p>Объект всеобщего обожания. Использует эффект толпы — людей привлекает тот, кого уже выбрали другие.</p></div>
+                </div>
+                <p><strong>Антиобольститель</strong> — человек, который своими действиями отталкивает, даже если хочет понравиться. Обычно слишком старается, навязчив или неуверен.</p>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="showPage('home')" class="btn">← На главную</button>
+                <button onclick="showPage('laws')" class="btn">24 закона →</button>
+            </div>
+        </div>
+
+        <!-- 24 закона (стратегии) по этапам -->
+        <div id="laws" class="page">
+            <h2>24 закона обольщения</h2>
+            <div class="card">
+                <p>Стратегии разделены на четыре этапа — от выбора жертвы до удержания власти.</p>
+
+                <div class="law-stage">
+                    <h3>Этап 1: Подготовка и выбор жертвы</h3>
+                    <ul class="law-list">
+                        <li><strong>1. Выбери правильную жертву.</strong> Изучи добычу. Твой избранник должен иметь пустоту, которую ты можешь заполнить, или видеть в тебе что-то экзотическое. Полностью довольного жизнью человека соблазнить почти невозможно.</li>
+                        <li><strong>2. Создай ложное чувство безопасности (действуй косвенно).</strong> Появляйся на периферии жизни жертвы, через друзей, случайные встречи. Превращайся из друга в любовника медленно.</li>
+                        <li><strong>3. Посылай смешанные сигналы.</strong> Сочетай несочетаемые качества (силу и нежность, порочность и невинность). Это создает иллюзию глубины и заставляет думать о тебе.</li>
+                        <li><strong>4. Выгляди как объект желания (создавай треугольники).</strong> Создай впечатление, что ты востребован другими. Люди тянутся к тем, кого уже выбрали.</li>
+                    </ul>
+                </div>
+
+                <div class="law-stage">
+                    <h3>Этап 2: Вторжение в мысли и чувства</h3>
+                    <ul class="law-list">
+                        <li><strong>5. Создай потребность — посей тревогу и недовольство.</strong> Заставь жертву чувствовать себя неудачницей, недовольной своей жизнью. Создай пустоту, которую потом поможешь заполнить.</li>
+                        <li><strong>6. Овладей искусством намека.</strong> Намеки, двусмысленные комментарии, многозначительные взгляды проникают в подсознание, минуя защиту.</li>
+                        <li><strong>7. Войди в их дух (стань зеркалом).</strong> Подстройся под мир жертвы, люби то, что любит она. Это льстит нарциссизму и ослабляет защиту.</li>
+                        <li><strong>8. Создай искушение.</strong> Найди нереализованную фантазию и намекни, что ты — ключ к её воплощению. Держи награду на виду, но вне досягаемости.</li>
+                        <li><strong>9. Держи в неопределенности — что дальше?</strong> Удивляй, будь непредсказуемым, чтобы жертва не могла предугадать твои действия.</li>
+                    </ul>
+                </div>
+
+                <div class="law-stage">
+                    <h3>Этап 3: Углубление связи и создание иллюзий</h3>
+                    <ul class="law-list">
+                        <li><strong>10. Используй демоническую силу слов.</strong> Говори то, что она хочет услышать. Успокаивай тревоги, рисуй прекрасные перспективы.</li>
+                        <li><strong>11. Уделяй внимание деталям.</strong> Мелкие знаки внимания, подарки со смыслом действуют безотказно.</li>
+                        <li><strong>12. Поэтизируй свое присутствие.</strong> Сделай так, чтобы твой образ ассоциировался с прекрасным и возвышенным.</li>
+                        <li><strong>13. Разоружи через стратегическую слабость и уязвимость.</strong> Покажи слабость, сыграй роль жертвы, чтобы твои действия казались естественными.</li>
+                        <li><strong>14. Смешай желание с реальностью (создай иллюзию).</strong> Стань материальным воплощением ее фантазий. Сотри грань между сном и явью.</li>
+                    </ul>
+                </div>
+
+                <div class="law-stage">
+                    <h3>Этап 4: Финальная фаза и удержание</h3>
+                    <ul class="law-list">
+                        <li><strong>15. Изолируй жертву.</strong> Постепенно отдели её от привычного круга общения. Изолированный человек слаб и зависим.</li>
+                        <li><strong>16. Прояви себя (докажи свою преданность).</strong> Соверши эффектный поступок, который докажет глубину чувств. Самопожертвование сметает последние сомнения.</li>
+                        <li><strong>17. Вызови регрессию.</strong> Свяжи позитивные воспоминания из прошлого с собой. Люди стремятся повторять приятные переживания.</li>
+                        <li><strong>18. Затронь запретное и трансгрессивное.</strong> Создай ощущение тайны, игры с огнем. Общее чувство вины сильно связывает.</li>
+                        <li><strong>19. Используй духовные приманки.</strong> Придай отношениям высший моральный или духовный смысл.</li>
+                        <li><strong>20. Смешивай удовольствие с болью.</strong> Чередуй лесть с легкой критикой, внимание с холодностью. Это усиливает зависимость.</li>
+                        <li><strong>21. Дай им пространство (заставь их преследовать тебя).</strong> Как только жертва полностью твоя, сделай шаг назад, стань чуть менее доступным.</li>
+                        <li><strong>22. Используй физические приманки.</strong> Ухаживай за собой, излучай уверенность. Язык тела постоянно напоминает о тебе.</li>
+                        <li><strong>23. Овладей искусством решающего хода.</strong> Когда жертва готова, действуй смело и решительно. Не тушуйся.</li>
+                        <li><strong>24. Остерегайся последствий.</strong> После победы продолжай применять стратегии, чтобы тебя не воспринимали как должное.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="showPage('types')" class="btn">← Типы</button>
+                <button onclick="showPage('protection')" class="btn">Защита →</button>
+            </div>
+        </div>
+
+        <!-- Защита от манипуляций -->
+        <div id="protection" class="page">
+            <h2>Как распознать и защититься</h2>
+            <div class="card">
+                <h3>🔍 Признаки манипуляции</h3>
+                <ul>
+                    <li><strong>Чрезмерная и внезапная лесть или щедрость</strong> без видимой причины.</li>
+                    <li><strong>Намеки и недоговоренности</strong>, когда собеседник говорит загадками, заставляя додумывать.</li>
+                    <li><strong>Игра в «ближе-дальше»:</strong> то невероятно внимателен, то холоден и недоступен.</li>
+                    <li><strong>Попытки изолировать вас</strong> от друзей, семьи, навязывание своего общества.</li>
+                    <li><strong>Давление на чувство жалости</strong>, рассказы о своей несчастной судьбе, чтобы вызвать желание «спасти».</li>
+                    <li><strong>Искусственное создание срочности</strong>, попытки заставить принять решение немедленно.</li>
+                </ul>
+
+                <h3>🛡️ Как защищаться</h3>
+                <ul>
+                    <li><strong>Сохраняйте автономию.</strong> Не позволяйте никому становиться единственным источником вашего счастья, информации или поддержки. Имейте свои интересы и свой круг общения.</li>
+                    <li><strong>Не поддавайтесь на провокации.</strong> Если вас пытаются вывести на эмоции — возьмите паузу. «Сначала анализ, потом реакция».</li>
+                    <li><strong>Анализируйте выгоду.</strong> Задавайте себе вопрос: «Кому это выгодно? Зачем он это делает?»</li>
+                    <li><strong>Не бойтесь прямых вопросов.</strong> «Я чувствую, что вы пытаетесь на меня давить / мной манипулировать. Это так?»</li>
+                    <li><strong>Не раскрывайте свои слабые места.</strong> Будьте загадкой, но не лжецом. Не выкладывайте сразу карты о своих страхах и проблемах.</li>
+                </ul>
+
+                <div class="quote">
+                    Главный принцип защиты: не становись предсказуемой жертвой. Манипулятор ищет слабость. Твоя сила — в осознанности, автономии и спокойствии.
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="showPage('laws')" class="btn">← 24 закона</button>
+                <button onclick="showPage('characters')" class="btn">Персонажи →</button>
+            </div>
+        </div>
+
+        <!-- Исторические персонажи -->
+        <div id="characters" class="page">
+            <h2>Мастера обольщения в истории</h2>
+            <div class="card">
+                <div class="type-item">
+                    <h4>👑 Клеопатра (Сирена)</h4>
+                    <p>Покорила Цезаря и Антония не столько красотой, сколько умом, экстравагантностью и умением создавать вокруг себя ауру божественности и запретного наслаждения.</p>
+                </div>
+                <div class="type-item">
+                    <h4>🎭 Казанова (Повеса)</h4>
+                    <p>Легендарный любовник. Его успех заключался не в настойчивости, а в умении сделать каждую женщину единственной и неповторимой в тот момент, пока он был с ней.</p>
+                </div>
+                <div class="type-item">
+                    <h4>⚡ Наполеон Бонапарт (Харизматик)</h4>
+                    <p>Обладал удивительной способностью заражать солдат своей уверенностью и верой в победу. Его присутствие на поле боя значило больше, чем подкрепление.</p>
+                </div>
+                <div class="type-item">
+                    <h4>🕵️ Мата Хари (Кокетка/Звезда)</h4>
+                    <p>Танцовщица и куртизанка, использовавшая популярность и умение манипулировать мужчинами для шпионажа. Мастер создания интриги.</p>
+                </div>
+                <div class="type-item">
+                    <h4>📜 Лорд Байрон (Денди)</h4>
+                    <p>Поэт-романтик, создавший образ «байронического героя» — мрачного, загадочного, разочарованного. Этот образ был неотразим для женщин его эпохи.</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="showPage('protection')" class="btn">← Защита</button>
+                <button onclick="showPage('home')" class="btn">На главную</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно для подробного описания типа -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Название типа</h3>
+            <div id="modal-description">
+                <!-- сюда подставится описание -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 · Искусство обольщения по книге Роберта Грина</p>
+            <p style="opacity: 0.6;">Знание законов не делает вас манипулятором, но помогает видеть игру</p>
+        </div>
+    </footer>
+
+    <script>
+        // Данные для девяти типов обольстителей (из прикрепленного файла)
+        const typeData = {
+            sirena: {
+                title: "🧜‍♀️ Сирена",
+                desc: "<p><strong>Фокус:</strong> сексуальная энергия и недоступность</p><p>Сирена — олицетворение соблазна, как Афродита. Она вызывает у партнёра фантазии о наслаждении, но остаётся недостижимой, как мираж. Использует внешность, голос, движения — всё подчёркнуто чувственно. Ведёт себя капризно, непредсказуемо, чтобы держать на расстоянии. Цель: вызвать страсть и зависимость, не отдаваясь полностью.</p>"
+            },
+            povesa: {
+                title: "🎭 Повеса",
+                desc: "<p><strong>Фокус:</strong> опасность и запретный плод</p><p>Повеса — харизматичный бунтарь, который живёт ради мгновений страсти. Его плохая репутация — часть привлекательности. Появляется как освободитель от рутины. Использует пылкие признания, внезапные поступки. Цель: заразить своей энергией и безрассудством, чтобы жертва сама бросилась в огонь.</p>"
+            },
+            ideal: {
+                title: "💫 Идеальный возлюбленный",
+                desc: "<p><strong>Фокус:</strong> эмоциональная близость и забота</p><p>Этот тип создаёт иллюзию идеальных отношений. Он внимателен, слушает, поддерживает. Угадывает желания, создаёт романтические сценарии. Делает жертву центром вселенной — временно. Цель: вызвать глубокую эмоциональную привязанность, чтобы потом контролировать.</p>"
+            },
+            dendi: {
+                title: "🎩 Денди",
+                desc: "<p><strong>Фокус:</strong> стиль, эпатаж и уникальность</p><p>Денди — андрогинный, эстетичный, шокирующий. Он выделяется, чтобы притягивать взгляды. Использует необычную одежду, манеру речи, поведение. Ведёт себя величественно-равнодушно — будто выше других. Цель: вызвать восхищение и желание подражать, стать объектом поклонения.</p>"
+            },
+            natural: {
+                title: "🌿 Естественный",
+                desc: "<p><strong>Фокус:</strong> искренность и простота</p><p>Естественный — кажется беззащитным, открытым, добрым. Люди сами хотят его защитить. Говорит о своих слабостях, не скрывает чувств. Выглядит не как соблазнитель, а как жертва. Цель: вызвать сочувствие и заботу, а потом — привязанность.</p>"
+            },
+            koketka: {
+                title: "🎯 Кокетка",
+                desc: "<p><strong>Фокус:</strong> игра и холодность</p><p>Кокетка не даётся, но и не отталкивает. Она играет, дразнит, исчезает. Чередует внимание и отстранённость. Создаёт ощущение, что всё зависит от жертвы. Цель: заставить преследовать, добиваться, страдать — и тем самым подчиниться.</p>"
+            },
+            charovnik: {
+                title: "🤝 Чаровник",
+                desc: "<p><strong>Фокус:</strong> удовольствие и социальная харизма</p><p>Чаровник — душа компании. Он умеет радовать, смеяться, слушать. Создаёт атмосферу лёгкости и веселья. Люди чувствуют себя лучше в его присутствии. Цель: стать необходимым, как источник радости.</p>"
+            },
+            harizmatik: {
+                title: "🔥 Харизматик",
+                desc: "<p><strong>Фокус:</strong> сила личности и уверенность</p><p>Харизматик излучает власть, спокойствие, целеустремлённость. Говорит мало, но каждое слово весомо. Ведёт себя как лидер, которому хочется следовать. Цель: вызвать восхищение и подчинение, не прилагая усилий.</p>"
+            },
+            zvezda: {
+                title: "⭐ Звезда",
+                desc: "<p><strong>Фокус:</strong> образ и тайна</p><p>Звезда — не человек, а икона. Она окружена аурой величия. Появляется редко, всегда эффектно. Живёт в другом мире — недоступном, блестящем. Цель: стать объектом поклонения, а не любви.</p>"
+            }
+        };
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-link[onclick*="${pageId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Функция открытия модального окна с описанием типа
+        function openModal(typeKey) {
+            const modal = document.getElementById('modal');
+            const titleEl = document.getElementById('modal-title');
+            const descEl = document.getElementById('modal-description');
+            const data = typeData[typeKey];
+            if (data) {
+                titleEl.innerHTML = data.title;
+                descEl.innerHTML = data.desc;
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Закрытие по клику вне модального окна
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                modal.classList.remove('active');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
